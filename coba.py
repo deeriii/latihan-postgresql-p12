@@ -4,9 +4,7 @@ from app.database import engine
 from app.models import Matkul
 
 with Session(engine) as db:
-    stmt = select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)
-    hasil = db.scalars(stmt).all()
-
-    print("Daftar Mata Kuliah 3 SKS (Urut Nama):")
-    for mk in hasil:
-        print(f"- [{mk.kode}] {mk.nama} ({mk.sks} SKS)")
+    matkul_baru = Matkul(kode="IF25-22030", nama="Kecerdasan Buatan", sks=3)
+    db.add(matkul_baru)
+    db.commit()
+    print("Berhasil menambahkan:", matkul_baru.kode, "-", matkul_baru.nama)
