@@ -4,7 +4,10 @@ from app.database import engine
 from app.models import Matkul
 
 with Session(engine) as db:
-    matkul_baru = Matkul(kode="IF25-22030", nama="Kecerdasan Buatan", sks=3)
-    db.add(matkul_baru)
-    db.commit()
-    print("Berhasil menambahkan:", matkul_baru.kode, "-", matkul_baru.nama)
+    matkul_tanpa_commit = Matkul(kode="IF25-22031", nama="Pemrograman Web Lanjut", sks=3)
+    db.add(matkul_tanpa_commit)
+    # db.commit() dihapus
+
+with Session(engine) as db:
+    cek = db.scalars(select(Matkul).where(Matkul.kode == "IF25-22031")).first()
+    print("Hasil cek di database:", cek)
